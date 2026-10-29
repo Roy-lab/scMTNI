@@ -44,7 +44,7 @@ Due to limitation of file size in Github, bam files are currently not provided i
 ```
 bash Scripts/genPriorNetwork/genPriorNetwork_scMTNI.sh
 ```
-The example output files are ExampleData/cluster*_network.txt 
+The example output files are ExampleData/prior_networks/cluster*_network.txt
 
 ## 2.3 Prepare all input files and config file for scMTNI
 ### First prepare filelist.txt

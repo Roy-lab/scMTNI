@@ -65,10 +65,10 @@ def main(args):
     }
 
     if args.motifs:
-        cols[3] = indir + species_names+'_network.txt'
+        cols[3] = indir + 'prior_networks/' + species_names+'_network.txt'
         config_filename = indir + 'testdata_config.txt'
     else:
-        cols[3] = indir + 'motif_empty.txt'
+        cols[3] = indir + 'prior_networks/motif_empty.txt'
         config_filename = indir + 'testdata_config_noprior.txt'
 
     config = pd.DataFrame(cols)

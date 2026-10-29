@@ -157,12 +157,14 @@ SpeciesDistance::getEdgeStatusProb(vector<int>& edgeStatus)
     }
 
     // Start with the probability of the root status.
-    double edgeStatusProb = (edgeStatus[0] == 0) ? 1 - proot : proot;
+    int rootID = speciesNameIDMap.at(root->name);
+    int rootStatus = edgeStatus[rootID];
+    double edgeStatusProb = (rootStatus == 0) ? 1 - proot : proot;
 
     // Multiply by the probabilities of the edge assignment in all children.
-    for(int i = 0; i < root->children.size(); i++)
+    for (int i = 0; i < root->children.size(); i++)
     {
-        double childrenScore = getSubTreeProb(edgeStatus[0], root->children[i], edgeStatus);
+        double childrenScore = getSubTreeProb(rootStatus, root->children[i], edgeStatus);
         edgeStatusProb *= childrenScore;
     }
 
