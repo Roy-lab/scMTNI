@@ -7,7 +7,7 @@ library(stringr)
 
 ## Manage input args -----
 args=commandArgs(trailingOnly = T);
-if(length(args)!= 5 && argslength(args) != 6)
+if(length(args)!= 5 && length(args) != 6)
 {
   stop("Exactly 5 or 6 arguments must be supplied (cf, n, cellfile, indir, outdir, [binary]).\n", call. = FALSE)
 }else
@@ -26,6 +26,7 @@ n=as.numeric(args[2]) # eg n=5000 for top edge of cf=0.8 for cf
 cellfile=args[3] # celltype_order.txt
 indir=args[4] # input path
 outdir=args[5]  # output path 
+filter=paste0("_", cf, n)  # e.g. "_cf0.8"; used in output file names read by LDA_analysis.m
 
 if(length(args)==5){
   binary=""
