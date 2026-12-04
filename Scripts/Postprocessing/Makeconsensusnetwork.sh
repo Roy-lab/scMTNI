@@ -12,7 +12,7 @@ echo "check if the results are ready"
 
 samples=()
 notdone=0
-num_ogid=$((nogid-1))
+num_ogid=$nogid
 
 
 for r in `seq 0 1 $((nseed-1))`
@@ -21,7 +21,7 @@ do
     #cd $indir/randseed${r}/
     
     a=$(ls ${indir}/randseed${r}/ogid*/Results.tar.gz | wc -l)
-	if [[ $a != $num_ogid ]]
+	if [[ $a -ne $num_ogid ]]
     then 
         echo randseed${r}
         notdone=1
@@ -29,7 +29,11 @@ do
     #cd -
 done
 
-echo "samples with error:" ${samples[@]}
+if [[ $notdone == 1 ]]
+then
+    echo "Some subsamples do not have all $nogid Results.tar.gz archives (listed above); stopping."
+    exit 1
+fi
 
 #cd -
 
