@@ -68,7 +68,7 @@ def main(args):
     filelist=files[1].values
     
     ## 0) celltype_order.txt
-    files[0].to_csv(indir+'celltype_order.txt',sep='\n',mode='w',index=None,header=False,float_format='%g')
+    files[0].to_csv(indir+'celltype_order.txt',mode='w',index=None,header=False,float_format='%g')
     cells=files[0].values
     frames=[]
     if len(regfile)>0:
@@ -89,7 +89,7 @@ def main(args):
         
         ## 1) ${cell}_allGenes.txt
         filename=indir+cell+'_allGenes.txt'
-        d[cell].to_csv(filename,sep='\n',mode='w',index=None,header=False,float_format='%g')
+        d[cell].to_csv(filename,mode='w',index=None,header=False,float_format='%g')
         print(cell,"Number of genes:",d.shape[0])  
         
         ## 2) ${cell}_allregulators.txt
@@ -110,7 +110,7 @@ def main(args):
         else:
             df=pd.DataFrame({'Gene':dreg[0].values,cell:dreg[0].values})
         regdf.append(df)
-        df[cell].to_csv(filename,sep='\n',mode='w',index=None,header=False,float_format='%g')
+        df[cell].to_csv(filename,mode='w',index=None,header=False,float_format='%g')
         
         ## 3) add cell name to the Gene column of data and overwite the file
         if not all(data.index==allgenes+'_'+cell) and cellsuffix==1:
@@ -171,7 +171,9 @@ if __name__ == "__main__":
 
                         help='add motifs as prior or not',
 
-                        type=bool,
+                        type=int,
+
+                        choices=[0, 1],
 
                         default=0)
     parser.add_argument('--splitgene',
