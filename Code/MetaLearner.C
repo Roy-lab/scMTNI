@@ -406,7 +406,12 @@ void MetaLearner::collectMovesForTarget(int targetID, vector<MetaMove>& moveSet)
                 candidatePrior -= log(1 - candidateEdgeProb);
             }
 
-            double newScore = candidatePLLs[regulatorID] + candidatePrior;
+            auto scoreIter = candidatePLLs.find(regulatorID);
+            if (scoreIter == candidatePLLs.end()) {
+                continue;
+            }
+
+            double newScore = scoreIter->second + candidatePrior;
 
             speciesScores[specID][regulatorID] = newScore;
             speciesScoreImprovements[specID][regulatorID] = newScore - targetFactor->mbScore;
@@ -611,7 +616,12 @@ bool MetaLearner::findBestIndependentMove(int speciesID, int targetID, MetaMove&
             candidatePrior -= log(1 - candidateEdgeProb);
         }
 
-        double newScore = candidatePLLs[regulatorID] + candidatePrior;
+        auto scoreIter = candidatePLLs.find(regulatorID);
+        if (scoreIter == candidatePLLs.end()) {
+            continue;
+        }
+
+        double newScore = scoreIter->second + candidatePrior;
 
         if (newScore > bestScore) {
             bestScore = newScore;

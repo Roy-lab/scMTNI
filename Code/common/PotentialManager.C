@@ -238,10 +238,6 @@ PotentialManager::computeLLs(int factorID, vector<int>& existingParents, vector<
 		// Var(C|B)
 		double candidateConditionalVariance = candidateVariance - dot;
 
-		if (candidateConditionalVariance < 1e-10) {
-			continue;
-		}
-
 		// Cov(AC)
 		double candidateFactorCovariance = covMat->getValue(candidateID, factorID);
 
@@ -252,19 +248,21 @@ PotentialManager::computeLLs(int factorID, vector<int>& existingParents, vector<
 		gsl_vector_free(candidateProd);
 		gsl_vector_free(candidateMarginalVariances);
 
+		if (candidateConditionalVariance < 1e-10) {
+			continue;
+		}
+
 		// Cov(AC | B)
 		double factorAndCandidateConditionalCov = candidateFactorCovariance - dot;
 
 		// Var(A | B, C)
 		double finalVariance = existingConditionalVariance - factorAndCandidateConditionalCov * factorAndCandidateConditionalCov / candidateConditionalVariance;
 
-		if (finalVariance < 1e-5) {
-			finalVariance = 1e-5;
-		}
-
-		if(isnan(finalVariance) || isinf(finalVariance)) {
+		if(!isfinite(finalVariance)) {
 			continue;
 		}
+
+        finalVariance = max(finalVariance, 1e-10);
 
 		scores[candidateID] = -0.5 * ((sampleCount - 1) + sampleCount * log(2 * M_PI) + sampleCount * log(finalVariance));
 	}
@@ -292,13 +290,11 @@ PotentialManager::computeSingleParentLLs(int factorID, int sampleSize, vector<in
 		double factorCandidateCov = covMat->getValue(factorID, candidateID);
 		double finalVariance = factorVariance - factorCandidateCov * factorCandidateCov / candidateVariance;
 
-		if (finalVariance < 1e-5) {
-			finalVariance = 1e-5;
-		}
-
-		if(isnan(finalVariance) || isinf(finalVariance)) {
+		if(!isfinite(finalVariance)) {
 			continue;
 		}
+
+        finalVariance = max(finalVariance, 1e-10);
 
 		scores[candidateID] = -0.5 * ((sampleSize - 1) + sampleSize * log(2 * M_PI) + sampleSize * log(finalVariance));
 	}
